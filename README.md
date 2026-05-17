@@ -47,8 +47,10 @@ dotnet run
 
 Application URL
 The application can be accessed using the following URL:
+
 HTTP
 - http://localhost:5106
+
 HTTPS
 - https://localhost:7198
 
@@ -59,6 +61,7 @@ Swagger UI:
 API Endpoints
 1. Register
 POST `/register`
+
 Request:
 ```json
 {
@@ -88,6 +91,7 @@ Status: 400 Bad Request
 
 2. Login
 POST `/login`
+
 Request:
 ```json
 {
@@ -118,6 +122,7 @@ Status: 401 Unauthorized
 GET `/books`
 - Data is fetched from external API
 - Sorted alphabetically (A-Z) by title
+
 Response:
 ```json
 {
@@ -157,6 +162,7 @@ Status: 500 Internal Server Error
 
 4. Like Book
 POST `/user/like`
+
 Request:
 ```json
 {
@@ -171,7 +177,6 @@ Response:
 ```
 
 Error Response:
-User not found (Like Book)
 Status: 400 Bad Request
 ```json
 "User not found"
@@ -204,6 +209,7 @@ LikeBooks Table
 | CreatedAt | datetime        |
 
 
+
 Error and exception handling
 - Username already exists during registration
 - Invalid login credentials
@@ -215,16 +221,16 @@ Error and exception handling
 - 500 Internal Server Error → Unexpected server or external API failure
 
 
+
 Notes
 - SQLite is used as the database for simplicity. The database file is stored as `app.db`.
 - API testing can be done via Swagger UI or Postman.
 - Ensure that ports 5106 (HTTP) and 7198 (HTTPS) are available before running the project.
 - Passwords are securely hashed using BCrypt to ensure basic security for user authentication.
 - External book data is retrieved from a third-party API: https://api.itbook.store/1.0/search/mysql.
-
-
-- The external API (https://api.itbook.store/1.0/search/mysql) is currently unavailable.The domain cannot be resolved (DNS_PROBE_FINISHED_NXDOMAIN),which means the API has been shut down or the domain no longer exists.
+- The external API (https://api.itbook.store/1.0/search/mysql) is currently unavailable.The domain cannot be resolved (DNS_PROBE_FINISHED_NXDOMAIN), which means the API has been shut down or the domain no longer exists.
 - Therefore, mock data has been provided for testing purposes via GetMockBooks().
+
 
 How to test with Mock Data
 1. Open folder `Services`
@@ -234,3 +240,5 @@ How to test with Mock Data
 // return new { success = true, data = GetMockBooks() };
 ```
 4. Run the application
+
+
