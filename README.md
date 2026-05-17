@@ -228,6 +228,8 @@ Notes
 - External book data is retrieved from a third-party API: https://api.itbook.store/1.0/search/mysql.
 
 
+
+External API Issue
 - The external API (https://api.itbook.store/1.0/search/mysql) is currently unavailable.The domain cannot be resolved (DNS_PROBE_FINISHED_NXDOMAIN), which means the API has been shut down or the domain no longer exists.
 - Therefore, mock data has been provided for testing purposes via GetMockBooks().
 
