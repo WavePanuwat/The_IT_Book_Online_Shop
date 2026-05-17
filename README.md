@@ -7,22 +7,16 @@ Overview This project is a RESTful API built with ASP.NET Core 8.0 that allows u
 
 
 Tech Stack
-- .NET 8 Web API
+- ASP.NET Core Web API (.NET 8)
 - Entity Framework Core
-- SQLite
 - HttpClient (External API)
 - Swagger,Postman (API testing)
 - BCrypt (Password hashing)
+- SQLite
 
-
-Requirements
-- .NET 8.0 SDK
+Tools
 - Visual Studio Community
 - DB Browser for SQLite
-
-
-External API
-- https://api.itbook.store/1.0/search/mysql
 
 
 How to Run
@@ -46,16 +40,22 @@ dotnet run
 
 
 Application URL
+
 The application can be accessed using the following URL:
 
-HTTP
-- http://localhost:5106
-
-HTTPS
-- https://localhost:7198
-
 Swagger UI:
-- https://localhost:7198/swagger
+- http://localhost:5106/swagger
+
+Postman :
+
+- POST http://localhost:5106/register 
+- POST http://localhost:5106/login
+- GET http://localhost:5106/books
+- POST http://localhost:5106/user/like
+
+
+External API
+- https://api.itbook.store/1.0/search/mysql
 
 
 API Endpoints
@@ -209,7 +209,6 @@ LikeBooks Table
 | CreatedAt | datetime        |
 
 
-
 Error and exception handling
 - Username already exists during registration
 - Invalid login credentials
@@ -221,14 +220,12 @@ Error and exception handling
 - 500 Internal Server Error → Unexpected server or external API failure
 
 
-
 Notes
 - SQLite is used as the database for simplicity. The database file is stored as `app.db`.
 - API testing can be done via Swagger UI or Postman.
-- Ensure that ports 5106 (HTTP) and 7198 (HTTPS) are available before running the project.
+- Ensure that ports 5106 (HTTP) and are available before running the project.
 - Passwords are securely hashed using BCrypt to ensure basic security for user authentication.
 - External book data is retrieved from a third-party API: https://api.itbook.store/1.0/search/mysql.
-
 
 
 - The external API (https://api.itbook.store/1.0/search/mysql) is currently unavailable.The domain cannot be resolved (DNS_PROBE_FINISHED_NXDOMAIN), which means the API has been shut down or the domain no longer exists.
