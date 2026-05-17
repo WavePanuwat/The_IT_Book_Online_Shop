@@ -228,6 +228,9 @@ Notes
 - Ensure that ports 5106 (HTTP) and 7198 (HTTPS) are available before running the project.
 - Passwords are securely hashed using BCrypt to ensure basic security for user authentication.
 - External book data is retrieved from a third-party API: https://api.itbook.store/1.0/search/mysql.
+
+
+
 - The external API (https://api.itbook.store/1.0/search/mysql) is currently unavailable.The domain cannot be resolved (DNS_PROBE_FINISHED_NXDOMAIN), which means the API has been shut down or the domain no longer exists.
 - Therefore, mock data has been provided for testing purposes via GetMockBooks().
 
